@@ -2,6 +2,8 @@
 /.vault_password
 /playbooks/*/*.retry
 /*.log
+/*.pem
+/*.raw.yml
 
 /inventories/group_vars/web_server/secret.yml
 /inventories/group_vars/web_server_local/secret.yml
