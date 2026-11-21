@@ -1,4 +1,5 @@
 /.vagrant
+/.ansible
 /.vault_password
 /playbooks/*/*.retry
 /*.log
