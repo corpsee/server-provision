@@ -120,6 +120,7 @@ php_packages:
   - redis
   - amqp
   - memcached
+  - memcache
   - ldap
 
 ### php_default role

@@ -183,6 +183,7 @@ php_packages:
   - redis
   - amqp
   - memcached
+  - memcache
   - ldap
 
 
