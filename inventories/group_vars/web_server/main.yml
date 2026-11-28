@@ -59,7 +59,8 @@ packages_items_to_install:
   - ncdu
   - xz-utils
   - p7zip-full
-  - python3-passlib # For ansible
+  - python3-passlib
+  - python3-debian
 
 packages_items_to_remove: []
 
