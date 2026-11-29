@@ -6,7 +6,7 @@
     password:        "{{ webuser_password | password_hash('sha512') }}"
     group:           "{{ webuser_group }}"
     groups:          "{{ webuser_groups }}"
-    shell:           /bin/bash
+    shell:           "/bin/zsh"
     update_password: on_create
 
 - name: Set authorized key

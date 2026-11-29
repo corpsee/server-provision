@@ -23,8 +23,9 @@
     dest: "/root/.oh-my-zsh/custom/themes/nameless.zsh-theme"
 
 - name: Change shell to zsh for root
-  command:
-    cmd: chsh -s /bin/zsh
+  user:
+    name: "root"
+    shell: "/bin/zsh"
 
 - name: Clone '.oh-my-zsh' for user
   git:
@@ -48,5 +49,6 @@
   become_user: "{{ oh_my_zsh_user }}"
 
 - name: Change shell to zsh for user
-  command:
-    cmd: chsh -s /bin/zsh "{{ oh_my_zsh_user }}"
+  user:
+    name: "{{ oh_my_zsh_user }}"
+    shell: "/bin/zsh"

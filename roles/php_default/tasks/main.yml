@@ -1,5 +1,6 @@
 ---
 
 - name: Set default PHP version
-  command:
-    cmd: update-alternatives --set php "/usr/bin/php{{ php_default_version }}"
+  alternatives:
+    name: php
+    path: "/usr/bin/php{{ php_default_version }}"
