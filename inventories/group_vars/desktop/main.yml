@@ -59,6 +59,8 @@ packages_items_to_install:
   # For development
   - python3-pip
   - python3-virtualenv
+  - python3-passlib
+  - python3-debian
   - pipx
   - ansible
   - anacron
@@ -183,6 +185,7 @@ php_packages:
   - redis
   - amqp
   - memcached
+  - memcache
   - ldap
 
 

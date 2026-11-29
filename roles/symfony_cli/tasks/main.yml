@@ -8,22 +8,17 @@
 - name: Download Symfony CLI installer
   get_url:
     url:  https://get.symfony.com/cli/installer
-    dest: /tmp/symfony-cli-installer.php
-    mode: 0755
+    dest: "/tmp/symfony-cli-installer.php"
+    mode: "0755"
   when: not symfony_cli_bin.stat.exists
 
 - name: Run Symfony CLI installer
   command:
-    cmd: bash symfony-cli-installer.php
-    chdir: /tmp
+    cmd: "bash /tmp/symfony-cli-installer.php --install-dir={{ symfony_cli_path | dirname }}"
     creates: "{{ symfony_cli_path }}"
-
-- name: Move Symfony CLI to global path
-  command:
-    cmd: mv /root/.symfony5/bin/symfony "{{ symfony_cli_path }}"
-    creates: "{{ symfony_cli_path }}"
+  when: not symfony_cli_bin.stat.exists
 
 - name: Clean Symfony CLI installer
   file:
-    path: "/root/.symfony"
+    path: "/tmp/symfony-cli-installer.php"
     state: absent

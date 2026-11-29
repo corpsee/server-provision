@@ -4,3 +4,8 @@
   systemd:
     name: "earlyoom.service"
     state: restarted
+
+- name: Apply Sysctl changes
+  command:
+    cmd: sysctl --load --system
+  changed_when: true

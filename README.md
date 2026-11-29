@@ -17,7 +17,7 @@ Ansible playbooks for automated deployment of web servers, local servers, and pe
 ## Requirements
 
 * Ansible v12+ (ansible-core v2.19+).
-* Ubuntu 20.04+ (24.04 recommended) or Mint 22+ for desktop.
+* Ubuntu 24.04+ or Mint 22+ for desktop.
 
 ## Quick Start
 
