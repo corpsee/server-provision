@@ -1,5 +1,6 @@
 Vagrant.configure("2") do |config|
-    config.vm.box      = "bento/ubuntu-24.04" # Ubuntu 24.04 Noble Numba
+#    config.vm.box      = "bento/ubuntu-24.04" # Ubuntu 24.04 Noble Numba
+    config.vm.box      = "cloud-image/ubuntu-26.04" # Ubuntu 26.04 Resolute Racoon
     config.vm.hostname = "corpsee.test"
 
     config.vm.network :private_network, ip: "192.168.56.10"
