@@ -65,8 +65,6 @@ Ansible playbooks for automated deployment of web servers, local servers, and pe
     * `php-censor.test-key.pem` (Roles: php_censor. For debug deploy/vagrant only)
     * `php-censor-test.test.pem` (Roles: php_censor. For debug deploy/vagrant only)
     * `php-censor-test.test-key.pem` (Roles: php_censor. For debug deploy/vagrant only)
-    * `php-censor-site.test.pem` (Roles: php_censor_site. For debug deploy/vagrant only)
-    * `php-censor-site.test-key.pem` (Roles: php_censor_site. For debug deploy/vagrant only)
     * `php-censor.server.pem` (Roles: php_censor. For local web server only)
     * `php-censor.server-key.pem` (Roles: php_censor. For local web server only)
 
@@ -109,9 +107,6 @@ Ansible playbooks for automated deployment of web servers, local servers, and pe
         * `php-censor-test.test-key.pem` (For debug deploy/vagrant only)
         * `php-censor.server.pem` (For local web server only)
         * `php-censor.server-key.pem` (For local web server only)
-    * php_censor_site:
-        * `php-censor-site.test.pem` (For debug deploy/vagrant only)
-        * `php-censor-site.test-key.pem` (For debug deploy/vagrant only)
 </details>
 
 ## Deploy
@@ -141,9 +136,6 @@ RELEASE_VERSION="master" vagrant up --provision-with php_censor_release
 # php-censor-test.test
 vagrant up --provision-with php_censor_test_init
 RELEASE_VERSION="master" vagrant up --provision-with php_censor_test_release
-
-# php-censor-site.test
-vagrant up --provision-with php_censor_site_init
 ```
 
 ### Production deploy
@@ -165,21 +157,18 @@ ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_serve
 ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server/two_coins_init.yml -vv
 ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server/two_coins_release.yml --extra-vars="two_coins_version=main" -vv
 
-# ci.php-censor.info (by web user with ssh key)
+# ci.corpsee.com (by web user with ssh key)
 ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server/php_censor_init.yml -vv
 ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server/php_censor_release.yml --extra-vars="php_censor_version=master" -vv
 
-# ci-test.php-censor.info (by web user with ssh key)
+# ci-test.corpsee.com (by web user with ssh key)
 ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server/php_censor_test_init.yml -vv
 ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server/php_censor_test_release.yml --extra-vars="php_censor_version=master" -vv
-
-# php-censor.info (by web user with ssh key)
-ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server/php_censor_site_init.yml -vv
 
 # local server (by root user with password)
 ansible-playbook -i ./inventories/production.yml -kK -u corpsee ./playbooks/web_server_local/main.yml -vv
 
-# local ci.php-censor.info (by web user with ssh key)
+# local ci.corpsee.com (by web user with ssh key)
 ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server_local/php_censor_init.yml -vv
 ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server_local/php_censor_release.yml --extra-vars="php_censor_version=master" -vv
 ```

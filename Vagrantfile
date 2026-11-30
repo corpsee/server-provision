@@ -65,14 +65,6 @@ Vagrant.configure("2") do |config|
         php_censor_test_init.verbose            = "vvv"
     end
 
-    config.vm.provision "php_censor_site_init", type: "ansible", run: "never" do |php_censor_site_init|
-        php_censor_site_init.playbook           = "playbooks/web_server/php_censor_site_init.yml"
-        php_censor_site_init.inventory_path     = "inventories/vagrant.yml"
-        php_censor_site_init.compatibility_mode = "2.0"
-        php_censor_site_init.limit              = 'all'
-        php_censor_site_init.verbose            = "vvv"
-    end
-
     config.vm.provision "corpsee_blog_release", type: "ansible", run: "never" do |corpsee_blog_release|
         corpsee_blog_release.playbook           = "playbooks/web_server/corpsee_blog_release.yml"
         corpsee_blog_release.inventory_path     = "inventories/vagrant.yml"

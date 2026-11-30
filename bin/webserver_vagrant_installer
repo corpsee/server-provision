@@ -64,11 +64,6 @@ function secrets() {
         mkcert -cert-file "php-censor-test.test.pem" -key-file "php-censor-test.test-key.pem" "php-censor-test.test" "www.php-censor-test.test"
     fi
 
-    if [ ! -f "${SECRET_DIR}/php-censor-site.test.pem" ]
-    then
-        mkcert -cert-file "php-censor-site.test.pem" -key-file "php-censor-site.test-key.pem" "php-censor-site.test" "www.php-censor-site.test"
-    fi
-
     find "${HOME}/.secrets" -name "*.pem" -exec chmod 600 {} \;
 
     cd "${PROJECT_BASE_DIR}/${PROJECT}" || exit
@@ -87,9 +82,6 @@ function secrets() {
 
     cp --verbose --force "${SECRET_DIR}/php-censor-test.test.pem" "php-censor-test.test.pem"
     cp --verbose --force "${SECRET_DIR}/php-censor-test.test-key.pem" "php-censor-test.test-key.pem"
-
-    cp --verbose --force "${SECRET_DIR}/php-censor-site.test.pem" "php-censor-site.test.pem"
-    cp --verbose --force "${SECRET_DIR}/php-censor-site.test-key.pem" "php-censor-site.test-key.pem"
 }
 
 secrets;
@@ -118,13 +110,13 @@ mariadb_root_password: '$(< /dev/urandom tr -dc '12345qwertQWERTasdfgASDFGzxcvbZ
 
 php_censor_smtp_address:    'smtp.yandex.ru'
 php_censor_smtp_port:       465
-php_censor_smtp_username:   'mail@php-censor.info'
+php_censor_smtp_username:   'mail@ci.corpsee.com'
 php_censor_smtp_password:   '${SMTP_PASSWORD}'
 php_censor_smtp_encryption: 'ssl'
 
 php_censor_smtp_address_test:    'smtp.yandex.ru'
 php_censor_smtp_port_test:       465
-php_censor_smtp_username_test:   'mail@php-censor.info'
+php_censor_smtp_username_test:   'mail@ci.corpsee.com'
 php_censor_smtp_password_test:   '${SMTP_PASSWORD}'
 php_censor_smtp_encryption_test: 'ssl'
 
