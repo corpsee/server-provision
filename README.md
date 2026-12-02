@@ -22,8 +22,8 @@ Requirements
     * `corpsee.test-key.pem` (Roles: corpsee_site. For debug deploy/vagrant only)
     * `roles/two_coins/files/two_coins.sql.xz` (Roles: two_coins)
     * `roles/two_coins/files/public` (Roles: two_coins)
-    * `two_coins.test.pem` (Roles: two_coins. For debug deploy/vagrant only)
-    * `two_coins.test-key.pem` (Roles: two_coins. For debug deploy/vagrant only)
+    * `two-coins.test.pem` (Roles: two_coins. For debug deploy/vagrant only)
+    * `two-coins.test-key.pem` (Roles: two_coins. For debug deploy/vagrant only)
     * `roles/php_censor/files/artifacts` (`artifacts_test`) (Roles: php_censor)
     * `roles/php_censor/files/php_censor.sql.xz` (Roles: php_censor)
     * `roles/php_censor/files/php_censor_test.sql.xz` (Roles: php_censor)
@@ -61,8 +61,8 @@ Requirements
         * `inventories/production.yml`
         * `roles/two_coins/files/two_coins.sql.xz`
         * `roles/two_coins/files/public`
-        * `two_coins.test.pem` (For debug deploy/vagrant only)
-        * `two_coins-key.pem` (For debug deploy/vagrant only)
+        * `two-coins.test.pem` (For debug deploy/vagrant only)
+        * `two-coins-key.pem` (For debug deploy/vagrant only)
     * php_censor:
         * `.vault_password`
         * `inventories/group_vars/web_server/secret.yml`
@@ -98,7 +98,7 @@ RELEASE_VERSION="master" vagrant up --provision-with corpsee_blog_release
 vagrant up --provision-with corpsee_site_init
 RELEASE_VERSION="master" vagrant up --provision-with corpsee_site_release
 
-# two_coins.test
+# two-coins.test
 vagrant up --provision-with two_coins_init
 RELEASE_VERSION="master" vagrant up --provision-with two_coins_release
 
