@@ -44,6 +44,6 @@ all:
           corpsee_blog_cert_pem_path:     '/vagrant/blog-corpsee.test.pem'
           corpsee_blog_cert_pem_key_path: '/vagrant/blog-corpsee.test-key.pem'
 
-          two_coins_hostname:          'two_coins.test'
-          two_coins_cert_pem_path:     '/vagrant/two_coins.test.pem'
-          two_coins_cert_pem_key_path: '/vagrant/two_coins.test-key.pem'
+          two_coins_hostname:          'two-coins.test'
+          two_coins_cert_pem_path:     '/vagrant/two-coins.test.pem'
+          two_coins_cert_pem_key_path: '/vagrant/two-coins.test-key.pem'

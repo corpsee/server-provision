@@ -49,9 +49,9 @@ function secrets() {
         mkcert -cert-file "corpsee.test.pem" -key-file "corpsee.test-key.pem" "corpsee.test" "www.corpsee.test"
     fi
 
-    if [ ! -f "${SECRET_DIR}/two_coins.test.pem" ]
+    if [ ! -f "${SECRET_DIR}/two-coins.test.pem" ]
     then
-        mkcert -cert-file "two_coins.test.pem" -key-file "two_coins.test-key.pem" "two_coins.test" "www.two_coins.test"
+        mkcert -cert-file "two-coins.test.pem" -key-file "two-coins.test-key.pem" "two-coins.test" "www.two-coins.test"
     fi
 
     if [ ! -f "${SECRET_DIR}/php-censor.test.pem" ]
@@ -79,8 +79,8 @@ function secrets() {
     cp --verbose --force "${SECRET_DIR}/corpsee.test.pem" "corpsee.test.pem"
     cp --verbose --force "${SECRET_DIR}/corpsee.test-key.pem" "corpsee.test-key.pem"
 
-    cp --verbose --force "${SECRET_DIR}/two_coins.test.pem" "two_coins.test.pem"
-    cp --verbose --force "${SECRET_DIR}/two_coins.test-key.pem" "two_coins.test-key.pem"
+    cp --verbose --force "${SECRET_DIR}/two-coins.test.pem" "two-coins.test.pem"
+    cp --verbose --force "${SECRET_DIR}/two-coins.test-key.pem" "two-coins.test-key.pem"
 
     cp --verbose --force "${SECRET_DIR}/php-censor.test.pem" "php-censor.test.pem"
     cp --verbose --force "${SECRET_DIR}/php-censor.test-key.pem" "php-censor.test-key.pem"
