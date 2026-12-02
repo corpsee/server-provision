@@ -6,18 +6,10 @@
 /*.pem
 /*.raw.yml
 
-/inventories/group_vars/web_server/secret.yml
-/inventories/group_vars/web_server_local/secret.yml
+/inventories/group_vars/*/secret.yml
 /inventories/production.yml
 
 /files/*
 !/files/.gitkeep
 
-/roles/webuser/files
-/roles/server/files
-/roles/corpsee_blog/files
-/roles/corpsee_blog_release/files
-/roles/corpsee_site/files
-/roles/corpsee_site_release/files
-/roles/php_censor/files
-/roles/php_censor_release/files
+/roles/*/files
