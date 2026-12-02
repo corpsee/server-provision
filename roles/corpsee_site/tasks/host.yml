@@ -1,8 +1,8 @@
 ---
 
-- name:     Create Corpsee Site host
+- name: Create Corpsee Site host
   template:
-    src: "corpsee_site.{{ corpsee_site_mode }}.conf"
+    src: "nginx.{{ corpsee_site_mode }}.conf"
     dest: "/etc/nginx/sites-available/{{ corpsee_site_dir_name }}.conf"
 
 - name: Enable Corpsee Site host

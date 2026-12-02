@@ -119,7 +119,6 @@
     - ".editorconfig"
     - ".gitattributes"
     - ".gitignore"
-    - ".php-censor.yml"
     - ".php-cs-fixer.dist.php"
     - "phpmd.xml.dist"
     - "phpunit.xml.dist"

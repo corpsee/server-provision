@@ -36,7 +36,7 @@
 
 - name: Create PHP Censor site host
   template:
-    src: "php_censor_site.{{ php_censor_site_mode }}.conf"
+    src: "nginx.{{ php_censor_site_mode }}.conf"
     dest: "/etc/nginx/sites-available/{{ php_censor_site_dir_name }}.conf"
   when: not php_censor_site_directory.stat.exists
 

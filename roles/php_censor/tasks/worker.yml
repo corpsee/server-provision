@@ -2,12 +2,12 @@
 
 - name: Create PHP Censor worker (with periodical work) systemd service
   template:
-    src: "php_censor_periodical@.service"
+    src: "worker_periodical@.service"
     dest: "/etc/systemd/system/{{ php_censor_queue_name }}_periodical@.service"
   notify:   PHP Censor Restart Worker (With Periodical Work)
 
 - name: Create PHP Censor worker systemd service
   template:
-    src: "php_censor@.service"
+    src: "worker@.service"
     dest: "/etc/systemd/system/{{ php_censor_queue_name }}@.service"
   notify:   PHP Censor Restart Worker

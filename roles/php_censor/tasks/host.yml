@@ -2,7 +2,7 @@
 
 - name: Create PHP Censor host
   template:
-    src: "php_censor.{{ php_censor_mode }}.conf"
+    src: "nginx.{{ php_censor_mode }}.conf"
     dest: "/etc/nginx/sites-available/{{ php_censor_dir_name }}.conf"
 
 - name: Enable PHP Censor host
