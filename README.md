@@ -52,6 +52,10 @@ Ansible playbooks for automated deployment of web servers, local servers, and pe
     * `roles/corpsee_site/files/public` (Roles: corpsee_site)
     * `corpsee.test.pem` (Roles: corpsee_site. For debug deploy/vagrant only)
     * `corpsee.test-key.pem` (Roles: corpsee_site. For debug deploy/vagrant only)
+    * `roles/two_coins/files/two_coins.sql.xz` (Roles: two_coins)
+    * `roles/two_coins/files/public` (Roles: two_coins)
+    * `two_coins.test.pem` (Roles: two_coins. For debug deploy/vagrant only)
+    * `two_coins.test-key.pem` (Roles: two_coins. For debug deploy/vagrant only)
     * `roles/php_censor/files/artifacts` (`artifacts_test`) (Roles: php_censor)
     * `roles/php_censor/files/php_censor.sql.xz` (Roles: php_censor)
     * `roles/php_censor/files/php_censor_test.sql.xz` (Roles: php_censor)
@@ -83,6 +87,14 @@ Ansible playbooks for automated deployment of web servers, local servers, and pe
         * `roles/corpsee_site/files/public`
         * `corpsee.test.pem` (For debug deploy/vagrant only)
         * `corpsee-key.pem` (For debug deploy/vagrant only)
+    * two_coins:
+        * `.vault_password`
+        * `inventories/group_vars/web_server/secret.yml`
+        * `inventories/production.yml`
+        * `roles/two_coins/files/two_coins.sql.xz`
+        * `roles/two_coins/files/public`
+        * `two_coins.test.pem` (For debug deploy/vagrant only)
+        * `two_coins-key.pem` (For debug deploy/vagrant only)
     * php_censor:
         * `.vault_password`
         * `inventories/group_vars/web_server/secret.yml`
@@ -118,6 +130,10 @@ RELEASE_VERSION="master" vagrant up --provision-with corpsee_blog_release
 vagrant up --provision-with corpsee_site_init
 RELEASE_VERSION="master" vagrant up --provision-with corpsee_site_release
 
+# two_coins.test
+vagrant up --provision-with two_coins_init
+RELEASE_VERSION="master" vagrant up --provision-with two_coins_release
+
 # php-censor.test
 vagrant up --provision-with php_censor_init
 RELEASE_VERSION="master" vagrant up --provision-with php_censor_release
@@ -144,6 +160,10 @@ ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_serve
 # corpsee.com (by web user with ssh key)
 ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server/corpsee_site_init.yml -vv
 ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server/corpsee_site_release.yml --extra-vars="corpsee_site_version=master" -vv
+
+# two-coins.corpsee.com (by web user with ssh key)
+ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server/two_coins_init.yml -vv
+ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server/two_coins_release.yml --extra-vars="two_coins_version=master" -vv
 
 # ci.php-censor.info (by web user with ssh key)
 ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server/php_censor_init.yml -vv

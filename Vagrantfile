@@ -41,6 +41,14 @@ Vagrant.configure("2") do |config|
         corpsee_site_init.verbose            = "vvv"
     end
 
+    config.vm.provision "two_coins_init", type: "ansible", run: "never" do |two_coins_init|
+        two_coins_init.playbook           = "playbooks/web_server/two_coins_init.yml"
+        two_coins_init.inventory_path     = "inventories/vagrant.yml"
+        two_coins_init.compatibility_mode = "2.0"
+        two_coins_init.limit              = 'all'
+        two_coins_init.verbose            = "vvv"
+    end
+
     config.vm.provision "php_censor_init", type: "ansible", run: "never" do |php_censor_init|
         php_censor_init.playbook           = "playbooks/web_server/php_censor_init.yml"
         php_censor_init.inventory_path     = "inventories/vagrant.yml"
@@ -89,6 +97,19 @@ Vagrant.configure("2") do |config|
         corpsee_site_release.compatibility_mode = "2.0"
         corpsee_site_release.limit              = 'all'
         corpsee_site_release.verbose            = "vvv"
+    end
+
+    config.vm.provision "two_coins_release", type: "ansible", run: "never" do |two_coins_release|
+        two_coins_release.playbook           = "playbooks/web_server/two_coins_release.yml"
+        two_coins_release.inventory_path     = "inventories/vagrant.yml"
+        if ENV['RELEASE_VERSION']
+            two_coins_release.extra_vars = {
+                two_coins_version: ENV['RELEASE_VERSION']
+            }
+        end
+        two_coins_release.compatibility_mode = "2.0"
+        two_coins_release.limit              = 'all'
+        two_coins_release.verbose            = "vvv"
     end
 
     config.vm.provision "php_censor_release", type: "ansible", run: "never" do |php_censor_release|

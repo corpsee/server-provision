@@ -1,0 +1,19 @@
+---
+
+two_coins_mode:              debug # mode: production|debug
+two_coins_php_version:       '8.4'
+two_coins_user:              www-data
+two_coins_group:             www-data
+two_coins_localhost_user:    corpsee
+two_coins_db_name:           two_coins
+two_coins_db_user:           two_coins
+two_coins_db_password:       two_coins
+two_coins_db_dump_filename:  two_coins
+two_coins_www_dir_filename:  public
+two_coins_hostname:          two_coins.test
+two_coins_dir_name:          two_coins
+two_coins_cron_disabled:     yes
+two_coins_version:           master
+two_coins_cert_pem_path:     '~/two_coins.test.pem'
+two_coins_cert_pem_key_path: '~/two_coins.test-key.pem'
+two_coins_app_secret:        'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'

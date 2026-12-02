@@ -1,0 +1,197 @@
+---
+
+- name: Register release datetime
+  command:
+    cmd: "date +%Y-%m-%d_%H-%M-%S"
+  register: release_datetime
+
+- name:        Copy current release for backup
+  shell:       "cp --dereference --recursive --no-target-directory /var/www/{{ two_coins_dir_name }}/current /var/www/{{ two_coins_dir_name }}/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}"
+  become:      yes
+  become_user: "{{ two_coins_user }}"
+
+- name:        Copy current release SQL dump for backup
+  shell:       "pg_dump -O --column-inserts -F p -U {{ two_coins_db_user }} -d {{ two_coins_db_name }} -h 127.0.0.1 | grep -v -E '^(CREATE\ EXTENSION|COMMENT\ ON)' > /var/www/{{ two_coins_dir_name }}/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}/{{ two_coins_db_name }}.backup.sql"
+  become:      yes
+  become_user: "{{ two_coins_user }}"
+
+- name: Create backup directory
+  file:
+    path: "/home/web/backup/{{ two_coins_dir_name }}"
+    state: directory
+    mode: "0755"
+    owner: "{{ two_coins_user }}"
+    group: "{{ two_coins_group }}"
+
+- name:        Create current release backup archive
+  shell:       "tar --create --gzip --file=\"/home/web/backup/{{ two_coins_dir_name }}/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}.tar.gz\" ."
+  become:      yes
+  become_user: "{{ two_coins_user }}"
+  args:
+    chdir: "/var/www/{{ two_coins_dir_name }}/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}"
+
+- name: Delete current release for backup
+  file:
+    path: "/var/www/{{ two_coins_dir_name }}/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}"
+    state: absent
+  become:      yes
+  become_user: "{{ two_coins_user }}"
+
+- name: Clone latest Two Coins repository (LOCAL)
+  git:
+    repo: "git@github.com:corpsee/corpsee-site.git"
+    version: "{{ two_coins_version }}"
+    dest: "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}"
+    accept_hostkey: yes
+  become:      yes
+  become_user: "{{ two_coins_localhost_user }}"
+  delegate_to: "127.0.0.1"
+
+- name:     Create Two Coins ENV file (LOCAL)
+  template:
+    src: ".env.local.{{ two_coins_mode }}"
+    dest: "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}/.env.local"
+  become:      yes
+  become_user: "{{ two_coins_localhost_user }}"
+  delegate_to: "127.0.0.1"
+
+- name: Install Two Coins dependencies (LOCAL)
+  command:
+    cmd: "php{{ two_coins_php_version }} /usr/local/bin/composer install --no-dev --optimize-autoloader --prefer-dist"
+  args:
+    chdir:   "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}"
+    creates: "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}/vendor"
+  become:      yes
+  become_user: "{{ two_coins_localhost_user }}"
+  delegate_to: "127.0.0.1"
+
+- name: Warmup cache (LOCAL)
+  command:
+    cmd: "php{{ two_coins_php_version }} bin/console cache:clear"
+  args:
+    chdir:   "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}"
+    creates: "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}/var/cache"
+  become:      yes
+  become_user: "{{ two_coins_localhost_user }}"
+  delegate_to: "127.0.0.1"
+
+#- name: Install Two Coins frontend dependencies (LOCAL)
+#  command:
+#    cmd: "npm install"
+#  args:
+#    chdir:   "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}"
+#    creates: "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}/node_modules"
+#  become:      yes
+#  become_user: "{{ two_coins_localhost_user }}"
+#  delegate_to: "127.0.0.1"
+#
+#- name: Install Two Coins frontend dependencies and compile assets (LOCAL)
+#  command:
+#    cmd: "node_modules/.bin/encore production"
+#  args:
+#    chdir:   "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}"
+#    creates: "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}/public/build"
+#  become:      yes
+#  become_user: "{{ two_coins_localhost_user }}"
+#  delegate_to: "127.0.0.1"
+
+- name: Delete shared directories (LOCAL)
+  file:
+    path: "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}/{{ item }}"
+    state: absent
+  loop:
+    - "public/files"
+    - "var/log"
+    - ".env.local"
+  become:      yes
+  become_user: "{{ two_coins_localhost_user }}"
+  delegate_to: "127.0.0.1"
+
+- name: Delete non-production files (LOCAL)
+  file:
+    path: "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}/{{ item }}"
+    state: absent
+  loop:
+    - ".git"
+    - ".github"
+    - "tests"
+    - "codecov.yml"
+    - ".editorconfig"
+    - ".gitattributes"
+    - ".gitignore"
+    - ".php-cs-fixer.dist.php"
+    - "phpmd.xml.dist"
+    - "phpunit.xml.dist"
+    - "infection.json.dist"
+    - "psalm.xml.dist"
+#    - "node_modules"
+  become:      yes
+  become_user: "{{ two_coins_localhost_user }}"
+  delegate_to: "127.0.0.1"
+
+- name:        Archive Two Coins release (LOCAL)
+  shell:       "tar --create --gzip --file=\"{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}.tar.gz\" ."
+  become:      yes
+  become_user: "{{ two_coins_localhost_user }}"
+  args:
+    chdir: "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}"
+  delegate_to: "127.0.0.1"
+
+- name: Creates Two Coins release directory
+  file:
+    path: "/var/www/{{ two_coins_dir_name }}/releases/{{ release_datetime.stdout }}"
+    state: directory
+
+- name: Copy Two Coins release to host
+  unarchive:
+    src: "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}.tar.gz"
+    dest: "/var/www/{{ two_coins_dir_name }}/releases/{{ release_datetime.stdout }}"
+
+- name: Creates Two Coins release var directory
+  file:
+    path: "/var/www/{{ two_coins_dir_name }}/releases/{{ release_datetime.stdout }}/var"
+    state: directory
+
+- name: Set shared directories links
+  file:
+    src: "{{ item.src }}"
+    dest: "{{ item.dest }}"
+    state: link
+  loop:
+    - { src: "../../../shared/public/files", dest: "/var/www/{{ two_coins_dir_name }}/releases/{{ release_datetime.stdout }}/public/files" }
+    - { src: "../../../shared/var/log", dest: "/var/www/{{ two_coins_dir_name }}/releases/{{ release_datetime.stdout }}/var/log" }
+    - { src: "../../shared/.env.local", dest: "/var/www/{{ two_coins_dir_name }}/releases/{{ release_datetime.stdout }}/.env.local" }
+
+- name: Set permissions for Two Coins directory
+  file:
+    path: "/var/www/{{ two_coins_dir_name }}/releases/{{ release_datetime.stdout }}"
+    owner: "{{ two_coins_user }}"
+    group: "{{ two_coins_group }}"
+    mode: "ug=rwX,o=rX"
+    recurse: yes
+
+- name: Set Two Coins console executable
+  file:
+    path: "/var/www/{{ two_coins_dir_name }}/releases/{{ release_datetime.stdout }}/bin/console"
+    owner: "{{ two_coins_user }}"
+    group: "{{ two_coins_group }}"
+    mode: "ugo+x"
+
+- name: Make migrations
+  command:
+    cmd: "php{{ two_coins_php_version }} bin/console doctrine:migrations:migrate --no-interaction"
+  become:      yes
+  become_user: "{{ two_coins_user }}"
+  args:
+    chdir: "/var/www/{{ two_coins_dir_name }}/releases/{{ release_datetime.stdout }}"
+
+- name: Set current release link
+  file:
+    src: "./releases/{{ release_datetime.stdout }}"
+    dest: "/var/www/{{ two_coins_dir_name }}/current"
+    state: link
+
+- name: Restart PHP FPM systemd service
+  systemd:
+    name: "php{{ two_coins_php_version }}-fpm.service"
+    state: restarted
