@@ -10,6 +10,7 @@ all:
           ansible_python_interpreter: '/usr/bin/python3'
           ansible_port: 22
           corpsee_site_cron_disabled: no
+          two_coins_cron_disabled: no
     web_server_local:
       hosts:
         222.222.222.222:

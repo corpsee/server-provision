@@ -32,6 +32,8 @@ ln --symbolic --relative --force --no-dereference files roles/corpsee_blog/files
 ln --symbolic --relative --force --no-dereference files roles/corpsee_blog_release/files
 ln --symbolic --relative --force --no-dereference files roles/corpsee_site/files
 ln --symbolic --relative --force --no-dereference files roles/corpsee_site_release/files
+ln --symbolic --relative --force --no-dereference files roles/two_coins/files
+ln --symbolic --relative --force --no-dereference files roles/two_coins_release/files
 ln --symbolic --relative --force --no-dereference files roles/php_censor/files
 ln --symbolic --relative --force --no-dereference files roles/php_censor_release/files
 
@@ -94,6 +96,14 @@ corpsee_site_app_secret:  '$(date | md5sum | head -c32)'
 corpsee_site_ga_tracking: '${GA_TRACKING_CORPSEE_COM}'
 " > "inventories/group_vars/web_server/secret.yml"
 
+
+### two_coins role
+
+two_coins_db_password: '$(< /dev/urandom tr -dc '12345qwertQWERTasdfgASDFGzxcvbZXCVB' | head -c20; echo '')'
+two_coins_app_secret:  '$(date | md5sum | head -c32)'
+" > "inventories/group_vars/web_server/secret.yml"
+
+
 #rm --verbose "inventories/group_vars/web_server/secret.example.yml"
 cp "inventories/group_vars/web_server/secret.yml" "secret.web_server.raw.yml"
 
@@ -107,6 +117,7 @@ echo "all:
           ansible_python_interpreter: '/usr/bin/python3'
           ansible_port:               22
           corpsee_site_cron_disabled: no
+          two_coins_cron_disabled:    no
 " > "inventories/production.yml"
 
 echo "projects:
@@ -172,6 +183,23 @@ fi
 
 mkdir --verbose --parents "roles/corpsee_site/files/public"
 tar --extract --file="${CACHE_DIR}/public_files_${CURRENT_DATE}.tar" --directory="roles/corpsee_site/files/public"
+
+if [ ! -f "${CACHE_DIR}/two_coins_${CURRENT_DATE}.sql.xz" ]
+then
+    ssh -p "${WEBSERVER_PORT}" "${WEBSERVER_USER}@${WEBSERVER_HOST}" "/home/${WEBSERVER_USER}/backup_db_two_coins.sh"
+    scp -P "${WEBSERVER_PORT}" "${WEBSERVER_USER}@${WEBSERVER_HOST}:/home/${WEBSERVER_USER}/backup/two_coins/two_coins_${CURRENT_DATE}_daily.sql.xz" "${CACHE_DIR}/two_coins_${CURRENT_DATE}.sql.xz"
+fi
+cp --verbose  "${CACHE_DIR}/two_coins_${CURRENT_DATE}.sql.xz" "roles/two_coins/files/two_coins.sql.xz"
+
+if [ ! -f "${CACHE_DIR}/public_files_${CURRENT_DATE}.tar" ]
+then
+    ssh -p "${WEBSERVER_PORT}" "${WEBSERVER_USER}@${WEBSERVER_HOST}" "cd /var/www/two_coins/current/public && tar --create --dereference --file=/var/www/two_coins/current/public_files_${CURRENT_DATE}.tar files"
+    scp -P "${WEBSERVER_PORT}" -r "${WEBSERVER_USER}@${WEBSERVER_HOST}:/var/www/two_coins/current/public_files_${CURRENT_DATE}.tar" "${CACHE_DIR}"
+    ssh -p "${WEBSERVER_PORT}" "${WEBSERVER_USER}@${WEBSERVER_HOST}" "rm --verbose /var/www/two_coins/current/public_files_${CURRENT_DATE}.tar"
+fi
+
+mkdir --verbose --parents "roles/two_coins/files/public"
+tar --extract --file="${CACHE_DIR}/public_files_${CURRENT_DATE}.tar" --directory="roles/two_coins/files/public"
 
 if [ ! -f "${CACHE_DIR}/artifacts_${CURRENT_DATE}.tar.gz" ]
 then
