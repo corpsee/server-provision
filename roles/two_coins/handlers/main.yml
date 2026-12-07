@@ -1,0 +1,7 @@
+---
+
+- name: Two Coins Restart Nginx
+  service:
+    name: nginx
+    enabled: yes
+    state: restarted

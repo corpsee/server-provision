@@ -14,8 +14,3 @@
   alternatives:
     name: "phar.phar"
     path: "/usr/bin/phar.phar{{ php_default_version }}"
-
-- name: Set default PHP FPM version
-  alternatives:
-    name: "php-fpm.sock"
-    path: "/run/php/php{{ php_default_version }}-fpm.sock"

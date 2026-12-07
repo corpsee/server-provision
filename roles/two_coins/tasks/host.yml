@@ -1,0 +1,13 @@
+---
+
+- name: Create Two Coins host
+  template:
+    src: "nginx.{{ two_coins_mode }}.conf"
+    dest: "/etc/nginx/sites-available/{{ two_coins_dir_name }}.conf"
+
+- name: Enable Two Coins host
+  file:
+    src: "/etc/nginx/sites-available/{{ two_coins_dir_name }}.conf"
+    dest: "/etc/nginx/sites-enabled/{{ two_coins_dir_name }}.conf"
+    state: link
+  notify: Two Coins Restart Nginx

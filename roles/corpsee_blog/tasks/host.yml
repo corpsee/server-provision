@@ -1,8 +1,8 @@
 ---
 
-- name:     Create Corpsee Blog host
+- name: Create Corpsee Blog host
   template:
-    src: "corpsee_blog.{{ corpsee_blog_mode }}.conf"
+    src: "nginx.{{ corpsee_blog_mode }}.conf"
     dest: "/etc/nginx/sites-available/{{ corpsee_blog_dir_name }}.conf"
 
 - name: Enable Corpsee Blog host

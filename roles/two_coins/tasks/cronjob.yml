@@ -1,0 +1,10 @@
+---
+
+- name: Set Two Coins exchange rates cronjob
+  cron:
+    name:     "{{ two_coins_dir_name }} exchange-rates:load (Daily)"
+    user:     "{{ two_coins_user }}"
+    minute:   "0"
+    hour:     "21"
+    job:      "php{{ two_coins_php_version }} /var/www/{{ two_coins_dir_name }}/current/bin/console app:exchange-rates:load --delay-ms=0 >> /var/www/{{ two_coins_dir_name }}/current/var/log/update_exchange_rates.log 2>&1"
+    disabled: "{{ two_coins_cron_disabled }}"

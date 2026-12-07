@@ -26,7 +26,7 @@ server_default_local: en_US.UTF-8
 
 # server_openssh_port: in secret.yml
 
-server_certs_copy_enabled: yes
+server_certs_copy_enabled: no
 
 
 ### packages role
@@ -285,3 +285,24 @@ php_censor_site_user:              *user_reference
 php_censor_site_group:             *group_reference
 php_censor_site_cert_pem_path:     '/etc/letsencrypt/live/php-censor.info/fullchain.pem'
 php_censor_site_cert_pem_key_path: '/etc/letsencrypt/live/php-censor.info/privkey.pem'
+
+
+### two_coins role
+
+two_coins_mode:              *mode_reference
+two_coins_php_version:       '8.4'
+two_coins_user:              *user_reference
+two_coins_group:             *group_reference
+two_coins_localhost_user:    corpsee
+two_coins_db_name:           two_coins
+two_coins_db_user:           two_coins
+# two_coins_db_password: in secret.yml
+two_coins_db_dump_filename:  two_coins
+two_coins_www_dir_filename:  public
+two_coins_hostname:          two-coins.corpsee.com
+two_coins_dir_name:          two_coins
+two_coins_cron_disabled:     yes
+two_coins_version:           master
+two_coins_cert_pem_path:     "/etc/letsencrypt/live/two-coins.corpsee.com/fullchain.pem"
+two_coins_cert_pem_key_path: "/etc/letsencrypt/live/two-coins.corpsee.com/privkey.pem"
+# two_coins_app_secret: in secret.yml

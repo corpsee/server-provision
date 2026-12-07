@@ -1,0 +1,75 @@
+---
+
+- name: Added auth info to .pgpass config
+  lineinfile:
+    path: "/home/{{ two_coins_user }}/.pgpass"
+    owner: "{{ two_coins_user }}"
+    group: "{{ two_coins_group }}"
+    mode: 0600
+    create: yes
+    line: "127.0.0.1:5432:{{ two_coins_db_name }}:{{ two_coins_db_user }}:{{ two_coins_db_password }}"
+    insertbefore: BOF
+
+- name: Create Two Coins DB user
+  postgresql_user:
+    name: "{{ two_coins_db_user }}"
+    password: "{{ two_coins_db_password }}"
+    role_attr_flags: "NOSUPERUSER,NOCREATEDB,NOCREATEROLE,NOREPLICATION"
+    encrypted: yes
+    state: present
+  become: yes
+  become_user: postgres
+
+- name: Create Two Coins DB
+  postgresql_db:
+    name: "{{ two_coins_db_name }}"
+    owner: "{{ two_coins_db_user }}"
+    state: present
+  become: yes
+  become_user: postgres
+  register: two_coins_database
+
+- name: Grant ALL privileges on Two Coins DB
+  postgresql_privs:
+    type: database
+    database: "{{ two_coins_db_name }}"
+    role: "{{ two_coins_db_user }}"
+    privs: "ALL"
+    state: present
+  become: yes
+  become_user: postgres
+
+- name: Copy Two Coins DB dump to host
+  copy:
+    src: "{{ role_path }}/files/{{ two_coins_db_dump_filename }}.sql.xz"
+    dest: "/tmp"
+
+- name: Restore Two Coins DB dump
+  postgresql_db:
+    name: "{{ two_coins_db_name }}"
+    state: restore
+    target: "/tmp/{{ two_coins_db_dump_filename }}.sql.xz"
+    login_user: "{{ two_coins_db_user }}"
+    login_password: "{{ two_coins_db_password }}"
+    login_host: "127.0.0.1"
+  when: two_coins_database.changed
+
+- name:     Create Two Coins DB dump script
+  template:
+    src: "backup_db.sh"
+    dest: "/home/{{ two_coins_user }}/backup_db_{{ two_coins_db_name }}.sh"
+
+- name: Set permissions for Two Coins DB dump script
+  file:
+    path: "/home/{{ two_coins_user }}/backup_db_{{ two_coins_db_name }}.sh"
+    owner: "{{ two_coins_user }}"
+    group: "{{ two_coins_group }}"
+    mode: "ug=rwx,o=r"
+
+- name: Set Two Coins DB dump cronjob
+  cron:
+    minute: 0
+    hour: 0
+    name: "{{ two_coins_dir_name }} DB dump"
+    user: "{{ two_coins_user }}"
+    job: "~/backup_db_{{ two_coins_db_name }}.sh"
