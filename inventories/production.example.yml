@@ -11,6 +11,7 @@ all:
           ansible_port: 22
           corpsee_site_cron_disabled: no
           two_coins_cron_disabled: no
+          server_certs_copy_enabled: yes
     web_server_local:
       hosts:
         222.222.222.222:

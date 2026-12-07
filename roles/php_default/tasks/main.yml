@@ -1,4 +1,16 @@
 ---
 
-- name:    Set default PHP version
-  command: update-alternatives --set php "/usr/bin/php{{ php_default_version }}"
+- name: Set default PHP version
+  alternatives:
+    name: "php"
+    path: "/usr/bin/php{{ php_default_version }}"
+
+- name: Set default PHP Phar version
+  alternatives:
+    name: "phar"
+    path: "/usr/bin/phar{{ php_default_version }}"
+
+- name: Set default PHP Phar.Phar version
+  alternatives:
+    name: "phar.phar"
+    path: "/usr/bin/phar.phar{{ php_default_version }}"

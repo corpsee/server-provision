@@ -149,17 +149,16 @@ php_censor_testdb_mysql_db_password_test:    '$(< /dev/urandom tr -dc '12345qwer
 corpsee_site_db_password: '$(< /dev/urandom tr -dc '12345qwertQWERTasdfgASDFGzxcvbZXCVB' | head -c20; echo '')'
 corpsee_site_app_secret:  '$(date | md5sum | head -c32)'
 corpsee_site_ga_tracking: '${GA_TRACKING_CORPSEE_COM}'
-" > "inventories/group_vars/web_server/secret.yml"
 
 
 ### two_coins role
 
 two_coins_db_password: '$(< /dev/urandom tr -dc '12345qwertQWERTasdfgASDFGzxcvbZXCVB' | head -c20; echo '')'
 two_coins_app_secret:  '$(date | md5sum | head -c32)'
+
 " > "inventories/group_vars/web_server/secret.yml"
 
 
-#rm --verbose "inventories/group_vars/web_server/secret.example.yml"
 cp "inventories/group_vars/web_server/secret.yml" "secret.web_server.raw.yml"
 
 ansible-vault encrypt "inventories/group_vars/web_server/secret.yml"
@@ -172,9 +171,7 @@ all:
       hosts:
         ${NEW_WEBSERVER_HOST}:
           ansible_python_interpreter: '/usr/bin/python3'
-          ansible_port:               22
-          corpsee_site_cron_disabled: no
-          two_coins_cron_disabled:    no
+          ansible_port: 22
 " > "inventories/production.yml"
 
 echo "projects:
@@ -202,14 +199,6 @@ echo "projects:
 " > "roles/php_censor/files/periodical.yml"
 
 echo "" > "roles/php_censor/files/periodical_test.yml"
-
-if [ ! -f "${CACHE_DIR}/letsencrypt_${CURRENT_DATE}.tar.gz" ]
-then
-    ssh -p "${WEBSERVER_PORT}" "${WEBSERVER_USER}@${WEBSERVER_HOST}" "cd /etc && sudo tar --create --gzip --file=/home/${WEBSERVER_USER}/letsencrypt_${CURRENT_DATE}.tar.gz letsencrypt"
-    scp -P "${WEBSERVER_PORT}" "${WEBSERVER_USER}@${WEBSERVER_HOST}:/home/${WEBSERVER_USER}/letsencrypt_${CURRENT_DATE}.tar.gz" "${CACHE_DIR}/letsencrypt_${CURRENT_DATE}.tar.gz"
-    ssh -p "${WEBSERVER_PORT}" "${WEBSERVER_USER}@${WEBSERVER_HOST}" "rm --verbose /home/${WEBSERVER_USER}/letsencrypt_${CURRENT_DATE}.tar.gz"
-fi
-cp --verbose  "${CACHE_DIR}/letsencrypt_${CURRENT_DATE}.tar.gz" "roles/server/files/letsencrypt.tar.gz"
 
 if [ ! -f "${CACHE_DIR}/php_censor_${CURRENT_DATE}.sql.xz" ]
 then
@@ -242,22 +231,22 @@ fi
 mkdir --verbose --parents "roles/corpsee_site/files/public"
 tar --extract --file="${CACHE_DIR}/public_files_${CURRENT_DATE}.tar" --directory="roles/corpsee_site/files/public"
 
-if [ ! -f "${CACHE_DIR}/two_coins_${CURRENT_DATE}.sql.xz" ]
-then
-    ssh -p "${WEBSERVER_PORT}" "${WEBSERVER_USER}@${WEBSERVER_HOST}" "/home/${WEBSERVER_USER}/backup_db_two_coins.sh"
-    scp -P "${WEBSERVER_PORT}" "${WEBSERVER_USER}@${WEBSERVER_HOST}:/home/${WEBSERVER_USER}/backup/two_coins/two_coins_${CURRENT_DATE}_daily.sql.xz" "${CACHE_DIR}/two_coins_${CURRENT_DATE}.sql.xz"
-fi
-cp --verbose  "${CACHE_DIR}/two_coins_${CURRENT_DATE}.sql.xz" "roles/two_coins/files/two_coins.sql.xz"
+#if [ ! -f "${CACHE_DIR}/two_coins_${CURRENT_DATE}.sql.xz" ]
+#then
+#    ssh -p "${WEBSERVER_PORT}" "${WEBSERVER_USER}@${WEBSERVER_HOST}" "/home/${WEBSERVER_USER}/backup_db_two_coins.sh"
+#    scp -P "${WEBSERVER_PORT}" "${WEBSERVER_USER}@${WEBSERVER_HOST}:/home/${WEBSERVER_USER}/backup/two_coins/two_coins_${CURRENT_DATE}_daily.sql.xz" "${CACHE_DIR}/two_coins_${CURRENT_DATE}.sql.xz"
+#fi
+#cp --verbose  "${CACHE_DIR}/two_coins_${CURRENT_DATE}.sql.xz" "roles/two_coins/files/two_coins.sql.xz"
 
-if [ ! -f "${CACHE_DIR}/public_files_${CURRENT_DATE}.tar" ]
-then
-    ssh -p "${WEBSERVER_PORT}" "${WEBSERVER_USER}@${WEBSERVER_HOST}" "cd /var/www/two_coins/current/public && tar --create --dereference --file=/var/www/two_coins/current/public_files_${CURRENT_DATE}.tar files"
-    scp -P "${WEBSERVER_PORT}" -r "${WEBSERVER_USER}@${WEBSERVER_HOST}:/var/www/two_coins/current/public_files_${CURRENT_DATE}.tar" "${CACHE_DIR}"
-    ssh -p "${WEBSERVER_PORT}" "${WEBSERVER_USER}@${WEBSERVER_HOST}" "rm --verbose /var/www/two_coins/current/public_files_${CURRENT_DATE}.tar"
-fi
+#if [ ! -f "${CACHE_DIR}/public_files_${CURRENT_DATE}.tar" ]
+#then
+#    ssh -p "${WEBSERVER_PORT}" "${WEBSERVER_USER}@${WEBSERVER_HOST}" "cd /var/www/two_coins/current/public && tar --create --dereference --file=/var/www/two_coins/current/public_files_${CURRENT_DATE}.tar files"
+#    scp -P "${WEBSERVER_PORT}" -r "${WEBSERVER_USER}@${WEBSERVER_HOST}:/var/www/two_coins/current/public_files_${CURRENT_DATE}.tar" "${CACHE_DIR}"
+#    ssh -p "${WEBSERVER_PORT}" "${WEBSERVER_USER}@${WEBSERVER_HOST}" "rm --verbose /var/www/two_coins/current/public_files_${CURRENT_DATE}.tar"
+#fi
 
-mkdir --verbose --parents "roles/two_coins/files/public"
-tar --extract --file="${CACHE_DIR}/public_files_${CURRENT_DATE}.tar" --directory="roles/two_coins/files/public"
+#mkdir --verbose --parents "roles/two_coins/files/public"
+#tar --extract --file="${CACHE_DIR}/public_files_${CURRENT_DATE}.tar" --directory="roles/two_coins/files/public"
 
 if [ ! -f "${CACHE_DIR}/artifacts_${CURRENT_DATE}.tar.gz" ]
 then
@@ -280,5 +269,10 @@ cp --verbose "${HOME}/.ssh/github.pub" "roles/webuser/files/web_server_github.pu
 
 ssh-keygen -o -t rsa -b 4096 -C "poisoncorpsee@gmail.com" -P "" -f "roles/webuser/files/web_server_web";
 
-#cp --verbose --force "web_server_web" "${HOME}/.ssh/web_server_web"
-#cp --verbose --force "web_server_web.pub" "${HOME}/.ssh/web_server_web.pub"
+# /etc/hosts
+# 192.168.56.10 blog-corpsee.test www.blog-corpsee.test
+# 192.168.56.10 corpsee.test www.corpsee.test
+# 192.168.56.10 two-coins.test www.two-coins.test
+# 192.168.56.10 php-censor.test www.php-censor.test
+# 192.168.56.10 php-censor-test.test www.php-censor-test.test
+# 192.168.56.10 php-censor-site.test www.php-censor-site.test

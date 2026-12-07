@@ -7,7 +7,7 @@
     group: "{{ two_coins_group }}"
     mode: 0600
     create: yes
-    line: "127.0.0.1:5432:{{ two_coins_db_name }}:{{ two_coins_db_user }}:{{ ctwo_coins_db_password }}"
+    line: "127.0.0.1:5432:{{ two_coins_db_name }}:{{ two_coins_db_user }}:{{ two_coins_db_password }}"
     insertbefore: BOF
 
 - name: Create Two Coins DB user
