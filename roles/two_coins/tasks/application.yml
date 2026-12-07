@@ -52,25 +52,25 @@
   become_user: "{{ two_coins_localhost_user }}"
   delegate_to: "127.0.0.1"
 
-#- name: Install Two Coins frontend dependencies (LOCAL)
-#  command:
-#    cmd: "npm install"
-#  args:
-#    chdir:   "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}"
-#    creates: "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}/node_modules"
-#  become:      yes
-#  become_user: "{{ two_coins_localhost_user }}"
-#  delegate_to: "127.0.0.1"
+# - name: Install Two Coins frontend dependencies (LOCAL)
+#   command:
+#     cmd: "npm install"
+#   args:
+#     chdir:   "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}"
+#     creates: "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}/node_modules"
+#   become:      yes
+#   become_user: "{{ two_coins_localhost_user }}"
+#   delegate_to: "127.0.0.1"
 
-#- name: Install Two Coins frontend dependencies and compile assets (LOCAL)
-#  command:
-#    cmd: "node_modules/.bin/encore production"
-#  args:
-#    chdir:   "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}"
-#    creates: "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}/public/build"
-#  become:      yes
-#  become_user: "{{ two_coins_localhost_user }}"
-#  delegate_to: "127.0.0.1"
+# - name: Install Two Coins frontend dependencies and compile assets (LOCAL)
+#   command:
+#     cmd: "node_modules/.bin/encore production"
+#   args:
+#     chdir:   "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}"
+#     creates: "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}/public/build"
+#   become:      yes
+#   become_user: "{{ two_coins_localhost_user }}"
+#   delegate_to: "127.0.0.1"
 
 - name: Delete shared directories (LOCAL)
   file:
@@ -135,10 +135,10 @@
     dest: "/var/www/{{ two_coins_dir_name }}/current"
     state: link
 
-#- name: Copy Two Coins files to host
-#  copy:
-#    src: "{{ role_path }}/files/{{ two_coins_www_dir_filename }}/"
-#    dest: "/var/www/{{ two_coins_dir_name }}/shared/public"
+# - name: Copy Two Coins files to host
+#   copy:
+#     src: "{{ role_path }}/files/{{ two_coins_www_dir_filename }}/"
+#     dest: "/var/www/{{ two_coins_dir_name }}/shared/public"
 
 - name: Creates empty shared directories
   file:

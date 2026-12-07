@@ -5,7 +5,7 @@
     path: "/home/{{ two_coins_user }}/.pgpass"
     owner: "{{ two_coins_user }}"
     group: "{{ two_coins_group }}"
-    mode: 0600
+    mode: "0600"
     create: yes
     line: "127.0.0.1:5432:{{ two_coins_db_name }}:{{ two_coins_db_user }}:{{ two_coins_db_password }}"
     insertbefore: BOF
