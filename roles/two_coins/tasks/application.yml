@@ -16,7 +16,7 @@
 
 - name: Clone latest Two Coins repository (LOCAL)
   git:
-    repo: "git@github.com:corpsee/corpsee-site.git"
+    repo: "git@github.com:corpsee/two-coins.git"
     version: "{{ two_coins_version }}"
     dest: "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}"
     accept_hostkey: yes
@@ -61,7 +61,7 @@
 #  become:      yes
 #  become_user: "{{ two_coins_localhost_user }}"
 #  delegate_to: "127.0.0.1"
-#
+
 #- name: Install Two Coins frontend dependencies and compile assets (LOCAL)
 #  command:
 #    cmd: "node_modules/.bin/encore production"
@@ -77,7 +77,7 @@
     path: "{{ role_path }}/files/{{ two_coins_dir_name }}_{{ release_datetime.stdout }}/{{ item }}"
     state: absent
   loop:
-    - "public/files"
+#    - "public/files"
     - "var/log"
     - ".env.local"
   become:      yes
@@ -135,10 +135,10 @@
     dest: "/var/www/{{ two_coins_dir_name }}/current"
     state: link
 
-- name: Copy Two Coins files to host
-  copy:
-    src: "{{ role_path }}/files/{{ two_coins_www_dir_filename }}/"
-    dest: "/var/www/{{ two_coins_dir_name }}/shared/public"
+#- name: Copy Two Coins files to host
+#  copy:
+#    src: "{{ role_path }}/files/{{ two_coins_www_dir_filename }}/"
+#    dest: "/var/www/{{ two_coins_dir_name }}/shared/public"
 
 - name: Creates empty shared directories
   file:
@@ -158,7 +158,7 @@
     dest: "{{ item.dest }}"
     state: link
   loop:
-    - { src: "../../../shared/public/files", dest: "/var/www/{{ two_coins_dir_name }}/current/public/files" }
+#    - { src: "../../../shared/public/files", dest: "/var/www/{{ two_coins_dir_name }}/current/public/files" }
     - { src: "../../../shared/var/log", dest: "/var/www/{{ two_coins_dir_name }}/current/var/log" }
     - { src: "../../shared/.env.local", dest: "/var/www/{{ two_coins_dir_name }}/current/.env.local" }
 

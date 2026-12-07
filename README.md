@@ -132,7 +132,7 @@ RELEASE_VERSION="master" vagrant up --provision-with corpsee_site_release
 
 # two-coins.test
 vagrant up --provision-with two_coins_init
-RELEASE_VERSION="master" vagrant up --provision-with two_coins_release
+RELEASE_VERSION="main" vagrant up --provision-with two_coins_release
 
 # php-censor.test
 vagrant up --provision-with php_censor_init
@@ -163,7 +163,7 @@ ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_serve
 
 # two-coins.corpsee.com (by web user with ssh key)
 ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server/two_coins_init.yml -vv
-ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server/two_coins_release.yml --extra-vars="two_coins_version=master" -vv
+ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server/two_coins_release.yml --extra-vars="two_coins_version=main" -vv
 
 # ci.php-censor.info (by web user with ssh key)
 ansible-playbook -i ./inventories/production.yml -K -u web ./playbooks/web_server/php_censor_init.yml -vv
