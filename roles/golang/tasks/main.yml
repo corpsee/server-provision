@@ -1,17 +1,21 @@
 ---
 
-- name: "Add Golang PPA repositories GPG key: {{ golang_version }}"
-  apt_key:
-    id: "52B59B1571A79DBC054901C0F6BC817356A3D45E"
-    keyserver: "keyserver.ubuntu.com"
-    keyring: "/usr/share/keyrings/golang.gpg"
-    state: present
-
 - name: "Add Golang PPA repository: {{ golang_version }}"
-  apt_repository:
-    repo: "deb [arch=amd64 signed-by=/usr/share/keyrings/golang.gpg] https://ppa.launchpadcontent.net/longsleep/golang-backports/ubuntu {{ ansible_distribution_release }} main"
-    filename: golang
-    update_cache: yes
+  deb822_repository:
+    name: golang
+    types: deb
+    components: main
+    suites: "{{ ansible_distribution_release }}"
+    architectures: amd64
+    uris: ["https://ppa.launchpadcontent.net/longsleep/golang-backports/ubuntu"]
+    signed_by: "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x52B59B1571A79DBC054901C0F6BC817356A3D45E"
+    state: present
+  register: golang_repository_added
+
+- name: Update repositories cache
+  apt:
+    update_cache: true
+  when: golang_repository_added.changed
 
 - name: "Install Golang: {{ golang_version }}"
   apt:

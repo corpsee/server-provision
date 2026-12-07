@@ -1,23 +1,21 @@
 ---
 
-- name: Add Nodejs repository GPG key
-  shell: "curl -sL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor | tee /usr/share/keyrings/nodejs.gpg >/dev/null"
-  args:
-    creates: "/usr/share/keyrings/nodejs.gpg"
+- name: "Add Nodejs repository: {{ nodejs_version }}"
+  deb822_repository:
+    name: nodejs
+    types: deb
+    components: main
+    suites: nodistro
+    architectures: amd64
+    uris: ["https://deb.nodesource.com/node_{{ nodejs_version }}.x"]
+    signed_by: "https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key"
+    state: present
+  register: nodejs_repository_added
 
-- name: Add Nodejs repository
-  apt_repository: repo="deb [arch=amd64 signed-by=/usr/share/keyrings/nodejs.gpg] https://deb.nodesource.com/node_{{ nodejs_version }}.x nodistro main" filename="nodejs" update_cache=yes
+- name: Update repositories cache
+  apt:
+    update_cache: true
+  when: nodejs_repository_added.changed
 
-- name: Install Nodejs and NPM
+- name: "Install Nodejs: {{ nodejs_version }}"
   apt:  name="nodejs" state=present
-
-- name: Add Yarn repository GPG key
-  shell: "curl -sL https://dl.yarnpkg.com/debian/pubkey.gpg | gpg --dearmor | tee /usr/share/keyrings/yarn.gpg >/dev/null"
-  args:
-    creates: "/usr/share/keyrings/yarn.gpg"
-
-- name: Add Yarn repository
-  apt_repository: repo="deb [arch=amd64 signed-by=/usr/share/keyrings/yarn.gpg] https://dl.yarnpkg.com/debian/ stable main" filename="yarn" update_cache=yes
-
-- name: Install Yarn
-  apt:  name="yarn" state=present

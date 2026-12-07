@@ -15,21 +15,31 @@ golang_default_version_reference: &golang_default_version_reference "1.26"
 ### packages role
 
 packages_ppa:
-  - ppa:      "bartbes/love-stable"
-    filename: "love"
-    key:      61F881CBF3A87BDF74E398A4F192197F81992645
-  - ppa:      "ansible/ansible"
-    filename: "ansible"
-    key:      6125E2A8C77F2818FB7BD15B93C4A3FD7BB9C367
-  - ppa:      "graphics-drivers/ppa"
-    filename: "nvidia"
-    key:      2388FF3BE10A76F638F80723FCAE110B1118213C
+  - ppa: "bartbes/love-stable"
+    name: "love"
+    key: 61F881CBF3A87BDF74E398A4F192197F81992645
+  - ppa: "ansible/ansible"
+    name: "ansible"
+    key: 6125E2A8C77F2818FB7BD15B93C4A3FD7BB9C367
+#  - ppa: "graphics-drivers/ppa"
+#    name: "nvidia"
+#    key: 2388FF3BE10A76F638F80723FCAE110B1118213C
 
 packages_repositories:
-  - repository: "deb [arch=amd64 signed-by=/usr/share/keyrings/yandex-disk.gpg] http://repo.yandex.ru/yandex-disk/deb/ stable main"
-    filename:   "yandex-disk"
-    keyserver:  keyserver.ubuntu.com
-    key:        EFC4571D7C90E5AF
+#  - repository: "https://apt.releases.hashicorp.com"
+#    name: "vagrant"
+#    key: "https://apt.releases.hashicorp.com/gpg"
+#    types: deb
+#    components: main
+#    suites: "{{ ansible_distribution_release }}"
+#    architectures: amd64
+  - repository: "http://repo.yandex.ru/yandex-disk/deb/"
+    name: "yandex-disk"
+    key: "http://repo.yandex.ru/yandex-disk/YANDEX-DISK-KEY.GPG"
+    types: deb
+    components: main
+    suites: stable
+    architectures: amd64
 
 packages_items_to_install:
   - acl
@@ -88,8 +98,6 @@ packages_items_to_install:
   - gparted
   - keepassx
   - yandex-disk
-  # Actual version of VirtualBox 7.0 for Ubuntu 24.04: https://download.virtualbox.org/virtualbox/7.0.*/
-  #  - virtualbox-qt
   - smplayer
   - smplayer-themes
   - filezilla
@@ -120,18 +128,14 @@ packages_snap_items_to_install: []
 packages_flatpak_items_to_install:
   - org.mozilla.thunderbird
   - org.telegram.desktop
-  - us.zoom.Zoom
   - org.nickvision.tubeconverter
   - org.nickvision.tagger
-  - org.nickvision.money
   - md.obsidian.Obsidian
-  #  - com.getpostman.Postman
   - org.blender.Blender
   - rest.insomnia.Insomnia
   - org.localsend.localsend_app
   - com.github.artemanufrij.regextester
   - me.iepure.devtoolbox
-  - org.getoutline.OutlineClient'
   - fr.handbrake.ghb
   - com.simplenote.Simplenote
 

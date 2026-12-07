@@ -8,10 +8,11 @@
 - name: "Add PHP repository: {{ php_version }}"
   deb822_repository:
     name: php
-    types: [deb]
-    uris: ["https://packages.sury.org/php/"]
+    types: deb
+    components: main
     suites: "{{ ansible_distribution_release }}"
-    components: [main]
+    architectures: amd64
+    uris: ["https://packages.sury.org/php/"]
     signed_by: "/usr/share/keyrings/debsuryorg-archive-keyring.gpg"
     state: present
   register: php_repository_added

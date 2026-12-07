@@ -1,15 +1,21 @@
 ---
 
-- name: Add Docker repository GPG key
-  shell: "curl -sL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor | tee /usr/share/keyrings/docker.gpg >/dev/null"
-  args:
-    creates: "/usr/share/keyrings/docker.gpg"
-
 - name: Add Docker repository
-  apt_repository:
-    repo: "deb [arch=amd64 signed-by=/usr/share/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
-    filename: docker
-    update_cache: yes
+  deb822_repository:
+    name: docker
+    types: deb
+    components: stable
+    suites: "{{ ansible_distribution_release }}"
+    architectures: amd64
+    uris: ["https://download.docker.com/linux/ubuntu"]
+    signed_by: "https://download.docker.com/linux/ubuntu/gpg"
+    state: present
+  register: docker_repository_added
+
+- name: Update repositories cache
+  apt:
+    update_cache: true
+  when: docker_repository_added.changed
 
 - name: Install Docker CE
   apt:

@@ -1,16 +1,17 @@
 ---
 
-- name: Add PPA repositories GPG keys
-  apt_key:
-    id: "{{ item.key }}"
-    keyserver: "keyserver.ubuntu.com"
-    keyring: "/usr/share/keyrings/{{ item.filename }}.gpg"
+- name: Add PPA repositories
+  deb822_repository:
+    name: "{{ item.name }}"
+    types: deb
+    components: main
+    suites: "{{ ansible_distribution_release }}"
+    architectures: amd64
+    uris: ["https://ppa.launchpadcontent.net/{{ item.ppa }}/ubuntu"]
+    signed_by: "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x{{ item.key }}"
     state: present
   loop: "{{ packages_ppa | default([]) }}"
 
-- name: Add PPA repositories
-  apt_repository:
-    repo: "deb [arch=amd64 signed-by=/usr/share/keyrings/{{ item.filename }}.gpg] https://ppa.launchpadcontent.net/{{ item.ppa }}/ubuntu {{ ansible_distribution_release }} main"
-    filename: "{{ item.filename }}"
-    update_cache: yes
-  loop: "{{ packages_ppa | default([]) }}"
+- name: Update repositories cache
+  apt:
+    update_cache: true

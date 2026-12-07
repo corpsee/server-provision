@@ -27,4 +27,11 @@ echo "all:
 
 echo "vault_password" > .vault_password
 
+# Manual installation:
+#
+# Vagrant 2.4+: https://apt.releases.hashicorp.com/pool/amd64/main/index.html
+# VirtualBox 7.2+: https://www.virtualbox.org/wiki/Linux_Downloads
+# Postman: https://www.postman.com/downloads/
+# Happ: https://www.happ.su/main
+
 ansible-playbook -i inventories/production.yml -c local -K playbooks/desktop/main.yml --extra-vars="user_reference=${DESKTOP_USER} group_reference=${DESKTOP_GROUP}" -vv

@@ -1,24 +1,17 @@
 ---
 
-- name: Add repositories GPG keys (by key id)
-  apt_key:
-    id: "{{ item.key }}"
-    keyserver: "{{ item.keyserver }}"
-    keyring: "/usr/share/keyrings/{{ item.filename }}.gpg"
-    state: present
-  when: item.keyserver | default('', true) | trim != ''
-  loop: "{{ packages_repositories | default([]) }}"
-
-- name:  Add repositories GPG keys (by url)
-  shell: "curl -sL {{ item.url }} | gpg --dearmor | tee /usr/share/keyrings/{{ item.filename }}.gpg >/dev/null"
-  args:
-    creates: "/usr/share/keyrings/{{ item.filename }}.gpg"
-  loop: "{{ packages_repositories | default([]) }}"
-  when: item.url | default('', true) | trim != ''
-
 - name: Add repositories
-  apt_repository:
-    repo: "{{ item.repository }}"
-    filename: "{{ item.filename }}"
-    update_cache: yes
+  deb822_repository:
+    name: "{{ item.name }}"
+    types: "{{ item.types }}"
+    components: "{{ item.components }}"
+    suites: "{{ item.suites }}"
+    architectures: "{{ item.architectures }}"
+    uris: ["{{ item.repository }}"]
+    signed_by: "{{ item.key }}"
+    state: present
   loop: "{{ packages_repositories | default([]) }}"
+
+- name: Update repositories cache
+  apt:
+    update_cache: true

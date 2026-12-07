@@ -1,15 +1,21 @@
 ---
 
-- name: "Add MariaDB repository GPG key: {{ mariadb_version }}"
-  shell: "curl -sL https://mariadb.org/mariadb_release_signing_key.asc | gpg --dearmor | tee /usr/share/keyrings/mariadb.gpg >/dev/null"
-  args:
-    creates: "/usr/share/keyrings/mariadb.gpg"
-
 - name: "Add MariaDB repository: {{ mariadb_version }}"
-  apt_repository:
-    repo: "deb [arch=amd64 signed-by=/usr/share/keyrings/mariadb.gpg] http://mirror.mephi.ru/mariadb/repo/{{ mariadb_version }}/ubuntu {{ ansible_distribution_release }} main"
-    filename: "mariadb"
-    update_cache: yes
+  deb822_repository:
+    name: mariadb
+    types: deb
+    components: main
+    suites: "{{ ansible_distribution_release }}"
+    architectures: amd64
+    uris: ["http://mirror.mephi.ru/mariadb/repo/{{ mariadb_version }}/ubuntu"]
+    signed_by: "https://mariadb.org/mariadb_release_signing_key.asc"
+    state: present
+  register: mariadb_repository_added
+
+- name: Update repositories cache
+  apt:
+    update_cache: true
+  when: mariadb_repository_added.changed
 
 - name: "Install MariaDB: {{ mariadb_version }}"
   apt:

@@ -1,15 +1,21 @@
 ---
 
-- name: "Add PostgreSQL repository GPG key: {{ postgresql_version }}"
-  shell: "curl -sL https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor | tee /usr/share/keyrings/postgres.gpg >/dev/null"
-  args:
-    creates: "/usr/share/keyrings/postgres.gpg"
-
 - name: "Add PostgreSQL repository: {{ postgresql_version }}"
-  apt_repository:
-    repo: "deb [arch=amd64 signed-by=/usr/share/keyrings/postgres.gpg] http://apt.postgresql.org/pub/repos/apt/ {{ ansible_distribution_release }}-pgdg main"
-    filename: postgres
-    update_cache: yes
+  deb822_repository:
+    name: postgres
+    types: deb
+    components: main
+    suites: "{{ ansible_distribution_release }}-pgdg"
+    architectures: amd64
+    uris: ["http://apt.postgresql.org/pub/repos/apt/"]
+    signed_by: "https://www.postgresql.org/media/keys/ACCC4CF8.asc"
+    state: present
+  register: postgres_repository_added
+
+- name: Update repositories cache
+  apt:
+    update_cache: true
+  when: postgres_repository_added.changed
 
 - name: "Install PostgreSQL: {{ postgresql_version }}"
   apt:
