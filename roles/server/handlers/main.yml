@@ -13,4 +13,4 @@
 - name: Apply Sysctl changes
   command:
     cmd: sysctl --load --system
-  changed_when: true
+  changed_when: yes

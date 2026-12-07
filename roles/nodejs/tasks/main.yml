@@ -14,7 +14,7 @@
 
 - name: Update repositories cache
   apt:
-    update_cache: true
+    update_cache: yes
   when: nodejs_repository_added.changed
 
 - name: "Install Nodejs: {{ nodejs_version }}"

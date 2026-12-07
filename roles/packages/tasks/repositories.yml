@@ -14,4 +14,4 @@
 
 - name: Update repositories cache
   apt:
-    update_cache: true
+    update_cache: yes

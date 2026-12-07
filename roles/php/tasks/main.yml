@@ -19,7 +19,7 @@
 
 - name: "Update repositories cache: {{ php_version }}"
   apt:
-    update_cache: true
+    update_cache: yes
   when: php_repository_added.changed
 
 - name: "Install PHP packages: {{ php_version }}"
