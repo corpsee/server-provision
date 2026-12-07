@@ -302,7 +302,7 @@ two_coins_www_dir_filename:  public
 two_coins_hostname:          two-coins.corpsee.com
 two_coins_dir_name:          two_coins
 two_coins_cron_disabled:     yes
-two_coins_version:           master
+two_coins_version:           main
 two_coins_cert_pem_path:     "/etc/letsencrypt/live/two-coins.corpsee.com/fullchain.pem"
 two_coins_cert_pem_key_path: "/etc/letsencrypt/live/two-coins.corpsee.com/privkey.pem"
 # two_coins_app_secret: in secret.yml
