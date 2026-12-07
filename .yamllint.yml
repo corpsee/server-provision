@@ -3,12 +3,16 @@
 extends: default
 
 rules:
+  octal-values:
+    forbid-implicit-octal: yes
+    forbid-explicit-octal: yes
   colons: disable
+  comments-indentation: disable
   line-length: disable
   comments:
     min-spaces-from-content: 1
   braces:
-    min-spaces-inside: 1
+    min-spaces-inside: 0
     max-spaces-inside: 1
   truthy:
     allowed-values: ["yes", "no"]
@@ -17,8 +21,5 @@ rules:
 ignore:
   - 'files/*'
   - 'inventories/group_vars/*/secret.yml'
-  - 'roles/php_censor/files/*'
-  - 'roles/php_censor_release/files/*'
+  - 'roles/*/files/*'
   - 'roles/php_censor/templates/config.yml'
-  - 'roles/corpsee_site_release/files/*'
-  - 'roles/corpsee_site/files/*'

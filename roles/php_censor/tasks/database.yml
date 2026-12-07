@@ -5,7 +5,7 @@
     path: "/home/{{ php_censor_user }}/.pgpass"
     owner: "{{ php_censor_user }}"
     group: "{{ php_censor_group }}"
-    mode: 0600
+    mode: "0600"
     create: yes
     line: "127.0.0.1:5432:{{ php_censor_db_name }}:{{ php_censor_db_user }}:{{ php_censor_db_password }}"
     insertbefore: BOF

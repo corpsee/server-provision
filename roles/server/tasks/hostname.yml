@@ -10,7 +10,7 @@
     dest:    /etc/hostname
     owner:   root
     group:   root
-    mode:    0644
+    mode:    "0644"
 
 - name: Update the IPv4 hostname (/etc/hosts)
   lineinfile:

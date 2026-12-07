@@ -32,14 +32,14 @@
     src: sudoers.j2
     dest: "/etc/sudoers.d/{{ webuser_user }}"
     validate: "visudo -cf %s"
-    mode: 0440
+    mode: "0440"
 
 - name: Creates backup directory
   file:
     path: "/home/{{ webuser_user }}/backup"
     owner: "{{ webuser_user }}"
     group: "{{ webuser_group }}"
-    mode: 0755
+    mode: "0755"
     state: directory
 
 - name: Set env variables for crontab

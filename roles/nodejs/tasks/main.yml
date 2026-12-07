@@ -18,4 +18,6 @@
   when: nodejs_repository_added.changed
 
 - name: "Install Nodejs: {{ nodejs_version }}"
-  apt:  name="nodejs" state=present
+  apt:
+    name: nodejs
+    state: present

@@ -5,7 +5,7 @@
     path: "/home/{{ corpsee_site_user }}/.pgpass"
     owner: "{{ corpsee_site_user }}"
     group: "{{ corpsee_site_group }}"
-    mode: 0600
+    mode: "0600"
     create: yes
     line: "127.0.0.1:5432:{{ corpsee_site_db_name }}:{{ corpsee_site_db_user }}:{{ corpsee_site_db_password }}"
     insertbefore: BOF

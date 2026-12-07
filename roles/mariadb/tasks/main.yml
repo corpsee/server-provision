@@ -60,7 +60,7 @@
     dest: "/root/.my.cnf"
     owner: root
     group: root
-    mode: 0600
+    mode: "0600"
 
 - name: "Get timezone data for MariaDB: {{ mariadb_version }}"
   command:

@@ -8,11 +8,11 @@ decrypt-secrets: ## Decrypt secrets
 	ansible-vault decrypt ./inventories/group_vars/web_server/secret.yml
 
 yaml-lint: ## Yaml Linter
-	pipx install yamllint
+	pipx upgrade yamllint && pipx install yamllint
 	yamllint -s .
 
 ansible-lint: ## Ansible Linter
-	pipx install ansible-lint
+	pipx upgrade ansible-lint && pipx install ansible-lint
 	ansible-lint -s
 
 lint: yaml-lint ansible-lint ## Linters
