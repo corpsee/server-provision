@@ -287,10 +287,10 @@ php_censor_site_cert_pem_key_path: '/etc/letsencrypt/live/php-censor.info/privke
 
 ### two_coins role
 
-two_coins_mode:              *mode_reference
+two_coins_mode:              *mode-reference
 two_coins_php_version:       '8.4'
-two_coins_user:              *user_reference
-two_coins_group:             *group_reference
+two_coins_user:              *user-reference
+two_coins_group:             *group-reference
 two_coins_localhost_user:    corpsee
 two_coins_db_name:           two_coins
 two_coins_db_user:           two_coins
@@ -300,7 +300,7 @@ two_coins_www_dir_filename:  public
 two_coins_hostname:          two-coins.corpsee.com
 two_coins_dir_name:          two_coins
 two_coins_cron_disabled:     yes
-two_coins_version:           master
+two_coins_version:           main
 two_coins_cert_pem_path:     "/etc/letsencrypt/live/two-coins.corpsee.com/fullchain.pem"
 two_coins_cert_pem_key_path: "/etc/letsencrypt/live/two-coins.corpsee.com/privkey.pem"
 # two_coins_app_secret: in secret.yml
