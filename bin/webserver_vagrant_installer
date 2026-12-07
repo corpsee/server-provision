@@ -240,7 +240,7 @@ cp --verbose  "${CACHE_DIR}/artifacts_test_${CURRENT_DATE}.tar.gz" "roles/php_ce
 cp --verbose "${HOME}/.ssh/github" "roles/webuser/files/web_server_github"
 cp --verbose "${HOME}/.ssh/github.pub" "roles/webuser/files/web_server_github.pub"
 
-ssh-keygen -o -t rsa -b 4096 -C "poisoncorpsee@gmail.com" -P "" -f "roles/webuser/files/web_server_web";
+ssh-keygen -o -t ed25519 -C "poisoncorpsee@gmail.com" -P "" -f "roles/webuser/files/web_server_web";
 
 #cp --verbose --force "web_server_web" "${HOME}/.ssh/web_server_web"
 #cp --verbose --force "web_server_web.pub" "${HOME}/.ssh/web_server_web.pub"
