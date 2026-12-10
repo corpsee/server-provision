@@ -18,11 +18,11 @@ php_censor_queue_name:                 php_censor
 php_censor_hostname:                   php-censor.test
 php_censor_dir_name:                   php_censor
 php_censor_url:                        '//php-censor.test'
-php_censor_from_email:                 'PHP Censor <mail@php-censor.test>'
+php_censor_from_email:                 'PHP Censor <ci@php-censor.test>'
 php_censor_smtp_address:               'smtp.php-censor.test'
 php_censor_smtp_port:                  465
-php_censor_smtp_username:              'mail@php-censor.test'
-php_censor_smtp_password:              'mail@php-censor.test'
+php_censor_smtp_username:              'ci@php-censor.test'
+php_censor_smtp_password:              'ci@php-censor.test'
 php_censor_smtp_encryption:            'ssl'
 php_censor_github_token:               ''
 php_censor_cert_pem_path:              '~/php-censor.test.pem'

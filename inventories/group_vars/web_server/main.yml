@@ -170,7 +170,7 @@ php_censor_queue_name:                 php_censor
 php_censor_hostname:                   ci.corpsee.com
 php_censor_dir_name:                   php_censor
 php_censor_url:                        '//ci.corpsee.com'
-php_censor_from_email:                 'PHP Censor CI <mail@ci.corpsee.com>'
+php_censor_from_email:                 'PHP Censor CI <ci@corpsee.com>'
 # php_censor_smtp_address:    in secret.yml
 # php_censor_smtp_port:       in secret.yml
 # php_censor_smtp_username:   in secret.yml
@@ -198,7 +198,7 @@ php_censor_queue_name_test:                 php_censor_test
 php_censor_hostname_test:                   ci-test.corpsee.com
 php_censor_dir_name_test:                   php_censor_test
 php_censor_url_test:                        '//ci-test.corpsee.com'
-php_censor_from_email_test:                 'PHP Censor CI (Test) <mail@ci.corpsee.com>'
+php_censor_from_email_test:                 'PHP Censor CI (Test) <ci@corpsee.com>'
 # php_censor_smtp_address_test:    in secret.yml
 # php_censor_smtp_port_test:       in secret.yml
 # php_censor_smtp_username_test:   in secret.yml
