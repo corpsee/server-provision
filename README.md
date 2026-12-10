@@ -50,23 +50,23 @@ Ansible playbooks for automated deployment of web servers, local servers, and pe
     * `roles/webuser/files/<webuser_host>_<webuser>` (`web_server_web`, `web_server_local_web`) (Roles: webuser)
     * `roles/corpsee_site/files/corpsee_site.sql.xz` (Roles: corpsee_site)
     * `roles/corpsee_site/files/public` (Roles: corpsee_site)
-    * `corpsee.test.pem` (Roles: corpsee_site. For debug deploy/vagrant only)
-    * `corpsee.test-key.pem` (Roles: corpsee_site. For debug deploy/vagrant only)
+    * `files/corpsee.test.pem` (Roles: corpsee_site. For debug deploy/vagrant only)
+    * `files/corpsee.test-key.pem` (Roles: corpsee_site. For debug deploy/vagrant only)
     * `roles/two_coins/files/two_coins.sql.xz` (Roles: two_coins)
     * `roles/two_coins/files/public` (Roles: two_coins)
-    * `two-coins.test.pem` (Roles: two_coins. For debug deploy/vagrant only)
-    * `two-coins.test-key.pem` (Roles: two_coins. For debug deploy/vagrant only)
+    * `files/two-coins.test.pem` (Roles: two_coins. For debug deploy/vagrant only)
+    * `files/two-coins.test-key.pem` (Roles: two_coins. For debug deploy/vagrant only)
     * `roles/php_censor/files/artifacts` (`artifacts_test`) (Roles: php_censor)
     * `roles/php_censor/files/php_censor.sql.xz` (Roles: php_censor)
     * `roles/php_censor/files/php_censor_test.sql.xz` (Roles: php_censor)
     * `roles/php_censor/files/periodical.yml` (Roles: php_censor)
     * `roles/php_censor/files/periodical_test.yml` (Roles: php_censor)
-    * `php-censor.test.pem` (Roles: php_censor. For debug deploy/vagrant only)
-    * `php-censor.test-key.pem` (Roles: php_censor. For debug deploy/vagrant only)
-    * `php-censor-test.test.pem` (Roles: php_censor. For debug deploy/vagrant only)
-    * `php-censor-test.test-key.pem` (Roles: php_censor. For debug deploy/vagrant only)
-    * `php-censor.server.pem` (Roles: php_censor. For local web server only)
-    * `php-censor.server-key.pem` (Roles: php_censor. For local web server only)
+    * `files/php-censor.test.pem` (Roles: php_censor. For debug deploy/vagrant only)
+    * `files/php-censor.test-key.pem` (Roles: php_censor. For debug deploy/vagrant only)
+    * `files/php-censor-test.test.pem` (Roles: php_censor. For debug deploy/vagrant only)
+    * `files/php-censor-test.test-key.pem` (Roles: php_censor. For debug deploy/vagrant only)
+    * `files/php-censor.server.pem` (Roles: php_censor. For local web server only)
+    * `files/php-censor.server-key.pem` (Roles: php_censor. For local web server only)
 
 * Files by roles:
     * webuser:
@@ -83,16 +83,16 @@ Ansible playbooks for automated deployment of web servers, local servers, and pe
         * `inventories/production.yml`
         * `roles/corpsee_site/files/corpsee_site.sql.xz`
         * `roles/corpsee_site/files/public`
-        * `corpsee.test.pem` (For debug deploy/vagrant only)
-        * `corpsee-key.pem` (For debug deploy/vagrant only)
+        * `files/corpsee.test.pem` (For debug deploy/vagrant only)
+        * `files/corpsee-key.pem` (For debug deploy/vagrant only)
     * two_coins:
         * `.vault_password`
         * `inventories/group_vars/web_server/secret.yml`
         * `inventories/production.yml`
         * `roles/two_coins/files/two_coins.sql.xz`
         * `roles/two_coins/files/public`
-        * `two-coins.test.pem` (For debug deploy/vagrant only)
-        * `two-coins-key.pem` (For debug deploy/vagrant only)
+        * `files/two-coins.test.pem` (For debug deploy/vagrant only)
+        * `files/two-coins-key.pem` (For debug deploy/vagrant only)
     * php_censor:
         * `.vault_password`
         * `inventories/group_vars/web_server/secret.yml`
@@ -101,12 +101,12 @@ Ansible playbooks for automated deployment of web servers, local servers, and pe
         * `roles/php_censor/files/periodical.yml`
         * `roles/php_censor/files/periodical_test.yml`
         * `roles/php_censor/files/artifacts` (`artifacts_test`)
-        * `php-censor.test.pem` (For debug deploy/vagrant only)
-        * `php-censor.test-key.pem` (For debug deploy/vagrant only)
-        * `php-censor-test.test.pem` (For debug deploy/vagrant only)
-        * `php-censor-test.test-key.pem` (For debug deploy/vagrant only)
-        * `php-censor.server.pem` (For local web server only)
-        * `php-censor.server-key.pem` (For local web server only)
+        * `files/php-censor.test.pem` (For debug deploy/vagrant only)
+        * `files/php-censor.test-key.pem` (For debug deploy/vagrant only)
+        * `files/php-censor-test.test.pem` (For debug deploy/vagrant only)
+        * `files/php-censor-test.test-key.pem` (For debug deploy/vagrant only)
+        * `files/php-censor.server.pem` (For local web server only)
+        * `files/php-censor.server-key.pem` (For local web server only)
 </details>
 
 ## Deploy

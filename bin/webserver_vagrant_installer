@@ -66,7 +66,7 @@ function secrets() {
 
     find "${HOME}/.secrets" -name "*.pem" -exec chmod 600 {} \;
 
-    cd "${PROJECT_BASE_DIR}/${PROJECT}" || exit
+    cd "${PROJECT_BASE_DIR}/${PROJECT}/files" || exit
 
     cp --verbose --force "${SECRET_DIR}/blog-corpsee.test.pem" "blog-corpsee.test.pem"
     cp --verbose --force "${SECRET_DIR}/blog-corpsee.test-key.pem" "blog-corpsee.test-key.pem"
@@ -150,10 +150,7 @@ two_coins_app_secret:  '$(date | md5sum | head -c32)'
 
 " > "inventories/group_vars/web_server/secret.yml"
 
-
-cp "inventories/group_vars/web_server/secret.yml" "secret.web_server.raw.yml"
-
-ansible-vault encrypt "inventories/group_vars/web_server/secret.yml"
+#ansible-vault encrypt "inventories/group_vars/web_server/secret.yml"
 
 echo "---
 
