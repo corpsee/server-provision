@@ -15,7 +15,7 @@ all:
 
           php_censor_hostname:          'php-censor.test'
           php_censor_url:               '//php-censor.test'
-          php_censor_from_email:        'PHP Censor CI <mail@php-censor.test>'
+          php_censor_from_email:        'PHP Censor CI <ci@php-censor.test>'
           php_censor_smtp_address:      ''
           php_censor_github_token:      ''
           php_censor_cert_pem_path:     '/vagrant/php-censor.test.pem'
@@ -23,7 +23,7 @@ all:
 
           php_censor_hostname_test:          'php-censor-test.test'
           php_censor_url_test:               '//php-censor-test.test'
-          php_censor_from_email_test:        'PHP Censor CI Test <mail@php-censor-test.test>'
+          php_censor_from_email_test:        'PHP Censor CI Test <ci@php-censor-test.test>'
           php_censor_smtp_address_test:      ''
           php_censor_github_token_test:      ''
           php_censor_cert_pem_path_test:     '/vagrant/php-censor-test.test.pem'

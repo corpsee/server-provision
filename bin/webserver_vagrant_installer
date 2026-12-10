@@ -110,13 +110,13 @@ mariadb_root_password: '$(< /dev/urandom tr -dc '12345qwertQWERTasdfgASDFGzxcvbZ
 
 php_censor_smtp_address:    'smtp.yandex.ru'
 php_censor_smtp_port:       465
-php_censor_smtp_username:   'mail@ci.corpsee.com'
+php_censor_smtp_username:   'ci@corpsee.com'
 php_censor_smtp_password:   '${SMTP_PASSWORD}'
 php_censor_smtp_encryption: 'ssl'
 
 php_censor_smtp_address_test:    'smtp.yandex.ru'
 php_censor_smtp_port_test:       465
-php_censor_smtp_username_test:   'mail@ci.corpsee.com'
+php_censor_smtp_username_test:   'ci-test@corpsee.com'
 php_censor_smtp_password_test:   '${SMTP_PASSWORD}'
 php_censor_smtp_encryption_test: 'ssl'
 
