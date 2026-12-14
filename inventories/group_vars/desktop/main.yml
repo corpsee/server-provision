@@ -138,6 +138,7 @@ packages_flatpak_items_to_install:
   - me.iepure.devtoolbox
   - fr.handbrake.ghb
   - com.simplenote.Simplenote
+  - org.gnome.Lollypop
 
 packages_pipx_items_to_install:
   - ansible-lint
