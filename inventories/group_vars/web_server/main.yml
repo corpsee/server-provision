@@ -182,7 +182,7 @@ php_censor_cert_pem_key_path:          '/etc/letsencrypt/live/ci.corpsee.com/pri
 
 php_censor_mode_test:                       *mode-reference
 php_censor_workers_periodical_count_test:   1
-php_censor_workers_count_test:              2
+php_censor_workers_count_test:              1
 php_censor_php_version_test:                '8.4'
 php_censor_user_test:                       *user-reference
 php_censor_group_test:                      *group-reference
