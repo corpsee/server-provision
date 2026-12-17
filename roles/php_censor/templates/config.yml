@@ -1,4 +1,5 @@
 php-censor:
+    php: "php8.4"
     database:
         servers:
             read: [{ host: 127.0.0.1 }]
