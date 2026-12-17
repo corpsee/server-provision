@@ -155,7 +155,7 @@ mariadb_timezone: *timezone-reference
 php_censor_mode:                       *mode-reference
 php_censor_workers_periodical_count:   1
 php_censor_workers_count:              2
-php_censor_php_version:                *php-version-reference
+php_censor_php_version:                '8.4'
 php_censor_user:                       *user-reference
 php_censor_group:                      *group-reference
 php_censor_localhost_user:             corpsee
@@ -174,7 +174,7 @@ php_censor_from_email:                 'PHP Censor CI <ci@corpsee.com>'
 # php_censor_smtp_username:   in secret.yml
 # php_censor_smtp_password:   in secret.yml
 # php_censor_smtp_encryption: in secret.yml
-php_censor_version:                    "rolling-release"
+php_censor_version:                    "master"
 php_censor_periodical_config_filename: periodical.yml
 # php_censor_github_token: in secret.yml
 php_censor_cert_pem_path:              '/etc/letsencrypt/live/ci.corpsee.com/fullchain.pem'
@@ -183,7 +183,7 @@ php_censor_cert_pem_key_path:          '/etc/letsencrypt/live/ci.corpsee.com/pri
 php_censor_mode_test:                       *mode-reference
 php_censor_workers_periodical_count_test:   1
 php_censor_workers_count_test:              2
-php_censor_php_version_test:                *php-version-reference
+php_censor_php_version_test:                '8.4'
 php_censor_user_test:                       *user-reference
 php_censor_group_test:                      *group-reference
 php_censor_localhost_user_test:             corpsee
@@ -202,7 +202,7 @@ php_censor_from_email_test:                 'PHP Censor CI (Test) <ci@corpsee.co
 # php_censor_smtp_username_test:   in secret.yml
 # php_censor_smtp_password_test:   in secret.yml
 # php_censor_smtp_encryption_test: in secret.yml
-php_censor_version_test:                    "rolling-release"
+php_censor_version_test:                    "master"
 php_censor_periodical_config_filename_test: periodical_test.yml
 # php_censor_github_token_test: in secret.yml
 php_censor_cert_pem_path_test:              '/etc/letsencrypt/live/ci-test.corpsee.com/fullchain.pem'
